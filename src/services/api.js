@@ -1,6 +1,5 @@
-const SERVER_PORT = import.meta.env.VITE_SERVER_PORT || '3000';
-const SERVER_URL = import.meta.env.VITE_SERVER_URL || 'localhost';
 import { API_URL } from "../utils/utils.js";
+import mockApi from "./mockApi.js";
 
 const api = {
     async getProducts(queryString = "") {
@@ -120,4 +119,5 @@ const api = {
     },
 };
 
-export default api;
+// Nella build per GitHub Pages (VITE_DEMO_MODE=true) non c'è backend: usiamo i dati statici
+export default import.meta.env.VITE_DEMO_MODE === "true" ? mockApi : api;

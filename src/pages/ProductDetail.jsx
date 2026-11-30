@@ -6,17 +6,17 @@ import { FiHeart } from "react-icons/fi";
 import { FaHeart } from "react-icons/fa";
 import useFavourites from "../hooks/useFavourites.js";
 import { useCart } from "../contexts/CartContext.jsx";
-import {utils, API_URL} from "../utils/utils.js";
+import { utils, getImageUrl, publicAsset } from "../utils/utils.js";
 
 const CATEGORY_TEMPLATES = {
-    dailysuper: "/images/gallery-template-dailysuper.png",
-    powershot: "/images/gallery-template-powershot.png",
-    novamorph: "/images/gallery-template-novamorph.png",
+    dailysuper: publicAsset("/images/gallery-template-dailysuper.png"),
+    powershot: publicAsset("/images/gallery-template-powershot.png"),
+    novamorph: publicAsset("/images/gallery-template-novamorph.png"),
 };
-const COMMON_TEMPLATE = "/images/gallery-template-common.png";
+const COMMON_TEMPLATE = publicAsset("/images/gallery-template-common.png");
 
 function resolveImageSrc(image) {
-    return image.isStatic ? image.src : `${API_URL}${image.src}`;
+    return image.isStatic ? image.src : getImageUrl(image.src);
 }
 
 function ProductDetail() {
@@ -63,7 +63,7 @@ function ProductDetail() {
 
 
     useEffect(() => {
-        if (product?.imgMain) setMainImage(`${API_URL}${product.imgMain}`);
+        if (product?.imgMain) setMainImage(getImageUrl(product.imgMain));
     }, [product?.imgMain]);
 
     // fetch dei prodotti nel carousel 'frequently bought together'
@@ -229,7 +229,7 @@ function ProductDetail() {
                                 >
                                     <div className="look-card">
                                         <img
-                                            src={`${API_URL}${item.imgMain}`}
+                                            src={getImageUrl(item.imgMain)}
                                             className="card-img-top"
                                             alt={item.name}
                                         />

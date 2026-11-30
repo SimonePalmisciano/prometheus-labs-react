@@ -21,7 +21,7 @@ const Navbar = () => {
     return (
         <header className="nav">
             <div className="logo">
-                <Link to="/"><img src="/logo/logo.png" alt="logo" /></Link>
+                <Link to="/"><img src={`${import.meta.env.BASE_URL}logo/logo.png`} alt="logo" /></Link>
 
             </div>
 

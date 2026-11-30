@@ -11,7 +11,7 @@
 
 .novaBanner {
     display: block;
-    background-image: url("images/novamorph-banner.png");
+    background-image: url("/images/novamorph-banner.png");
 }
 
 @media (max-width:580px) {

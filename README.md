@@ -83,3 +83,18 @@ createRoot(document.getElementById("root")).render(
 ## Nota didattica
 
 Per ora non è necessario conoscere tutti i dettagli tecnici di `StrictMode`. In questa fase basta sapere che è uno strumento utile di controllo durante lo sviluppo e che ci aiuterà a capire meglio alcuni concetti React quando affronteremo argomenti più avanzati.
+## Deploy su GitHub Pages (demo statica)
+
+La build `ghpages` gira **senza backend**: i prodotti vengono da `src/data/*.json`
+(`src/services/mockData.js`), le immagini prodotto sono placeholder SVG generati inline,
+e chat Hermes / newsletter / ordini restituiscono risposte fittizie (`src/services/mockApi.js`).
+La modalità si attiva con `VITE_DEMO_MODE=true` (file `.env.ghpages`).
+
+```bash
+pnpm build:ghpages     # build in dist/ con base /prometheus-labs-react/ + 404.html per le deep link
+pnpm preview:ghpages   # anteprima su http://localhost:4173/prometheus-labs-react/
+```
+
+Il deploy è automatico a ogni push su `main` tramite `.github/workflows/deploy.yml`.
+Una tantum: **Settings → Pages → Source = "GitHub Actions"**.
+In sviluppo (`pnpm dev`) l'app continua a usare il backend reale.

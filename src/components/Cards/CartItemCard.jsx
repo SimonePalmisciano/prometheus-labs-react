@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { useCart } from "../../contexts/CartContext.jsx";
-import { API_URL } from "../../utils/utils.js";
+import { getImageUrl } from "../../utils/utils.js";
 
 function CartItemCard({ item }) {
     const { increaseQuantity, decreaseQuantity, removeFromCart, getItemQuantity } = useCart();
@@ -13,7 +13,7 @@ function CartItemCard({ item }) {
                 <div className="col-4 col-md-4">
                     <Link to={`/products/${item.slug}`}>
                         <img
-                            src={`${API_URL}${item.image}`}
+                            src={getImageUrl(item.image)}
                             className="img-fluid rounded-start"
                             alt={item.name}
                         />
